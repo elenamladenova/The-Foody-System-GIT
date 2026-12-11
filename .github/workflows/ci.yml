@@ -1,0 +1,31 @@
+name: Foody API CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    env:
+      FOODY_USERNAME: ${{ secrets.FOODY_USERNAME }}
+      FOODY_PASSWORD: ${{ secrets.FOODY_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore NuGet packages
+        run: dotnet restore The_Foody_System.slnx
+
+      - name: Build solution
+        run: dotnet build The_Foody_System.slnx --configuration Release --no-restore
+
+      - name: Run all NUnit tests
+        run: dotnet test The_Foody_System.slnx --configuration Release --no-build
