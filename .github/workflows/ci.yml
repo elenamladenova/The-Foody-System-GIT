@@ -22,10 +22,10 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Restore NuGet packages
-        run: dotnet restore The_Foody_System.slnx
+        run: dotnet restore "The Foody System.slnx"
 
       - name: Build solution
-        run: dotnet build The_Foody_System.slnx --configuration Release --no-restore
+        run: dotnet build "The Foody System.slnx" --configuration Release --no-restore
 
       - name: Run all NUnit tests
-        run: dotnet test The_Foody_System.slnx --configuration Release --no-build
+        run: dotnet test "The Foody System.slnx" --configuration Release --no-build
